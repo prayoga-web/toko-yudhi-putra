@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keranjang Belanja - Warung Kelontong Yudhi Putra</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      main {
+        max-width: 700px;
+        margin: 30px auto;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        border-radius: 10px;
+        color: white;
+        font-family: Arial, sans-serif;
+      }
+      h2 {
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      #keranjang-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+      .produk-item {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        background: #222;
+        padding: 10px;
+        border-radius: 8px;
+      }
+      .produk-item img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .produk-info {
+        flex: 1;
+      }
+      .produk-info h3 {
+        margin-bottom: 8px;
+      }
+      .produk-info p {
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+      .jumlah-input {
+        width: 50px;
+        padding: 5px;
+        border-radius: 5px;
+        border: none;
+        text-align: center;
+        font-size: 1rem;
+      }
+      #total-harga {
+        font-size: 1.3rem;
+        font-weight: bold;
+        text-align: right;
+        margin-bottom: 20px;
+      }
+      #checkout {
+        width: 100%;
+        background-color: #bfa134;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      #checkout:hover {
+        background-color: #ffcc00;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Warung Kelontong Yudhi Putra</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="keranjang.html">Keranjang</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Keranjang Belanja</h2>
+      <div id="keranjang-list"></div>
+      <p id="total-harga">Total: Rp0</p>
+      <button id="checkout">Checkout</button>
+    </main>
+
+    <script>
+      // Contoh data keranjang (bisa diganti dengan localStorage atau server)
+      const keranjang = [
+        {
+          id: 1,
+          nama: "Beras Premium",
+          harga: 12000,
+          jumlah: 2,
+          gambar: "beras.jpg",
+        },
+        {
+          id: 2,
+          nama: "Minyak Goreng",
+          harga: 15000,
+          jumlah: 1,
+          gambar: "minyak.jpg",
+        },
+        {
+          id: 3,
+          nama: "Gula Pasir",
+          harga: 14000,
+          jumlah: 3,
+          gambar: "gula.jpeg",
+        },
+      ];
+
+      const keranjangList = document.getElementById("keranjang-list");
+      const totalHargaEl = document.getElementById("total-harga");
+
+      // Fungsi update total harga
+      function updateTotal() {
+        let total = 0;
+        keranjang.forEach((item) => {
+          total += item.harga * item.jumlah;
+        });
+        totalHargaEl.textContent = `Total: Rp${total.toLocaleString("id-ID")}`;
+      }
+
+      // Render keranjang
+      function renderKeranjang() {
+        keranjangList.innerHTML = "";
+        keranjang.forEach((item, index) => {
+          const produkEl = document.createElement("div");
+          produkEl.className = "produk-item";
+
+          produkEl.innerHTML = `
+          <img src="${item.gambar}" alt="${item.nama}" />
+          <div class="produk-info">
+            <h3>${item.nama}</h3>
+            <p>Harga: Rp${item.harga.toLocaleString("id-ID")}</p>
+            <label>
+              Jumlah: 
+              <input type="number" min="1" class="jumlah-input" data-index="${index}" value="${
+            item.jumlah
+          }" />
+            </label>
+          </div>
+        `;
+
+          keranjangList.appendChild(produkEl);
+        });
+
+        // Tambah event listener untuk input jumlah
+        document.querySelectorAll(".jumlah-input").forEach((input) => {
+          input.addEventListener("change", (e) => {
+            const index = e.target.getAttribute("data-index");
+            let value = parseInt(e.target.value);
+            if (isNaN(value) || value < 1) value = 1;
+            keranjang[index].jumlah = value;
+            e.target.value = value;
+            updateTotal();
+          });
+        });
+
+        updateTotal();
+      }
+
+      renderKeranjang();
+
+      // Checkout
+      document.getElementById("checkout").addEventListener("click", () => {
+        if (keranjang.length === 0) {
+          alert("Keranjang kosong!");
+          return;
+        }
+        alert("Terima kasih sudah melakukan pembelian!");
+        // Kosongkan keranjang dan update tampilannya
+        keranjang.length = 0;
+        renderKeranjang();
+        updateTotal();
+      });
+    </script>
+  </body>
+</html>

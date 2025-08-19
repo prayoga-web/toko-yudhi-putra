@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warung Kelontong Yudhi Putra</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container-header">
+        <h1>
+          Yudhi Putra
+          <img src="shopping-bag.svg" alt="Shopping Bag" />
+        </h1>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="produk.html">Produk</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h2>Selamat Datang di Warung Kelontong Yudhi Putra!</h2>
+          <p>
+            Temukan kebutuhan harian Anda dengan harga terjangkau dan pelayanan
+            terbaik.
+          </p>
+          <a href="produk.html" class="cta-button">Lihat Produk</a>
+        </div>
+      </section>
+    </main>
+    <section
+      class="tentang"
+      style="
+        padding: 50px 30px;
+        text-align: center;
+        background: rgba(102, 70, 1, 0.1);
+        border-top: 2px solid #bfa13400;
+        border-bottom: 2px solid #bfa13400;
+      "
+    >
+      <h2 style="font-size: 2rem; margin-bottom: 20px">Tentang Kami</h2>
+      <p style="max-width: 700px; margin: 0 auto; line-height: 1.6">
+        Warung Yudhi Putra adalah warung kelontong yang menyediakan berbagai
+        kebutuhan pokok seperti beras, minyak goreng, gula pasir, telur, dan
+        lain-lain. Kami berkomitmen untuk memberikan pelayanan yang ramah, harga
+        terjangkau, dan kualitas produk terbaik untuk pelanggan kami. Datang dan
+        kunjungi Warung Yudhi Putra untuk belanja hemat dan nyaman!
+      </p>
+    </section>
+    <section style="text-align: center; padding: 50px 20px">
+      <h2 style="font-size: 2rem; margin-bottom: 20px">
+        Warung Kelontong Yudhi Putra
+      </h2>
+      <p style="max-width: 700px; margin: 0 auto; line-height: 1.6">
+        Terima kasih sudah menjadi bagian dari perjalanan kami. Semoga kami bisa
+        terus melayani Anda dengan sepenuh hati:)
+      </p>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Warung Kelontong Yudhi Putra. All rights reserved:*</p>
+      <div class="sosmed">
+        <a href="https://www.instagram.com/" target="_blank">
+          <img
+            src="https://cdn-icons-png.flaticon.com/24/1384/1384063.png"
+            alt="Instagram"
+          />
+          Instagram
+        </a>
+        <a href="https://wa.me/6281234567890" target="_blank">
+          <img
+            src="https://cdn-icons-png.flaticon.com/24/733/733585.png"
+            alt="WhatsApp"
+          />
+          WhatsApp
+        </a>
+      </div>
+    </footer>
+
+    <script src="produk.js"></script>
+    <script>
+      // Script hamburger menu
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("nav-links");
+
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      document.querySelectorAll("#nav-links li a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
